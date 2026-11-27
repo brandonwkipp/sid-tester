@@ -1,0 +1,62 @@
+SID chip tester v1
+Layout verified against NETS: 29 nets, 69 pins, all connections match.
+
+========================================================================
+BUS STRIPS  -  run these three the length of the board
+  +5V   C5.1, U1.25, UNO.5V
+  VDD   C6.1, J1.1, U1.28
+  GND   C3.2, C5.2, C6.2, J1.2, J2.S, R1.2, R2.2, SW1.2, U1.14, U1.7, UNO.GND
+
+========================================================================
+STRIP 1  -  SID socket (U1), filter caps, audio out, EXT IN, trigger button
+
+  U1  6581 / 8580 - notch LEFT, pin 1 at 20h, body covers rows 20-33
+       pin  hole  net            also on that net
+         1  20h   CAP1A          C1.1
+         2  21h   CAP1B          C1.2
+         3  22h   CAP2A          C2.1
+         4  23h   CAP2B          C2.2
+         5  24h   /RES           UNO.D12
+         6  25h   PHI2           UNO.D9
+         7  26h   GND            -> the GND rail
+         8  27h   /CS            UNO.D11
+         9  28h   A0             UNO.A0
+        10  29h   A1             UNO.A1
+        11  30h   A2             UNO.A2
+        12  31h   A3             UNO.A3
+        13  32h   A4             UNO.A4
+        14  33h   GND            -> the GND rail
+        15  33d   D0             UNO.D2
+        16  32d   D1             UNO.D3
+        17  31d   D2             UNO.D4
+        18  30d   D3             UNO.D5
+        19  29d   D4             UNO.D6
+        20  28d   D5             UNO.D7
+        21  27d   D6             UNO.D8
+        22  26d   D7             UNO.D10
+        23  25d   n/c            -
+        24  24d   n/c            -
+        25  23d   +5V            -> the +5V rail
+        26  22d   EXT_IN         C3.1
+        27  21d   AUDIO          C4.1, R1.1
+        28  20d   VDD            -> the VDD rail
+
+  C1   rows 20i CAP1A, 21i CAP1B
+  C2   rows 22i CAP2A, 23i CAP2B
+  C3   rows 44g EXT_IN   (pin 2 to GND rail)
+  C4   rows 37h (+) AUDIO, 40h (–) OUT
+  J2   rows 40i OUT   (pin S to GND rail)
+  R1   rows 37g AUDIO   (pin 2 to GND rail)
+  R2   rows 40g OUT   (pin 2 to GND rail)
+  SW1  rows 50f BUTTON, 52f GND
+  UNO  rows 10c +5V, 12h GND, 24j /RES, 25j PHI2, 26a D7, 27j /CS, 27a D6, 28j A0, 28a D5, 29j A1, 29a D4, 30j A2, 30a D3, 31j A3, 31a D2, 32j A4, 32a D1, 33a D0, 50j BUTTON
+
+  wire  strip 1 row 20a      -> VDD rail              U1 pin 28  VDD
+  wire  strip 1 row 23a      -> +5V rail              U1 pin 25  VCC
+  wire  strip 1 row 26j      -> GND rail              U1 pin 7  R/W  write only
+  wire  strip 1 row 33j      -> GND rail              U1 pin 14  GND
+  wire  strip 1 row 10a      -> +5V rail              Uno 5V onto the rail
+  wire  strip 1 row 12j      -> GND rail              Uno GND onto the rail
+  wire  strip 1 row 21b      -> strip 1 row 37j       U1 pin 27  AUDIO OUT  to the output network
+  wire  strip 1 row 22b      -> strip 1 row 44j       U1 pin 26  EXT IN  to its cap
+  wire  strip 1 row 52j      -> GND rail              button to ground
